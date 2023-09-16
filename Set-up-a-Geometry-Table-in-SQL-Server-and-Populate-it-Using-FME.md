@@ -1,5 +1,5 @@
 
-Store geospatial data in a geometry table might be a good idea when an organization or individual requires some of the below:
+Store geospatial data in a geometry table might be a good idea when an organisation or individual requires some of the below:
 
 * Complex Analysis: They need to perform sophisticated geospatial analysis and queries, especially involving the integration of geospatial data with non-spatial data
 * Data Integration: When there is the need to integrate geospatial data seamlessly with other data types within a relational database, using a SQL geometry table is the preferred choice. This integration is valuable for any organization where data from various sources needs to be correlated.
