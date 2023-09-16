@@ -1,14 +1,14 @@
 
 Store geospatial data in a geometry table might be a good idea when an organisation or individual requires some of the below:
 
-* Complex Analysis: They need to perform sophisticated geospatial analysis and queries, especially involving the integration of geospatial data with non-spatial data
-* Data Integration: When there is the need to integrate geospatial data seamlessly with other data types within a relational database, using a SQL geometry table is the preferred choice. This integration is valuable for any organization where data from various sources needs to be correlated.
-* Security: Require strict data security measures and fine-grained access control.
-* Scalability: Anticipation of data growth and the need for scalability is present.
-* Web Integration: There is a plan to expose data through web services or APIs. This is relevant to organizations looking to enhance their online presence and provide location-based services.
-* Version Control: Maintaining a version history and audit trails of changes is crucial.
-* Data Quality: Ensuring data quality and enforcing consistency standards is a priority.
-* Enterprise-Level Management: Centralized data management is necessary, irrespective of organization size.
+* **Complex Analysis**: They need to perform sophisticated geospatial analysis and queries, especially involving the integration of geospatial data with non-spatial data
+* **Data Integration**: When there is the need to integrate geospatial data seamlessly with other data types within a relational database, using a SQL geometry table is the preferred choice. This integration is valuable for any organisation where data from various sources needs to be correlated.
+* **Security**: Require strict data security measures and fine-grained access control.
+* **Scalability**: Anticipation of data growth and the need for scalability is present.
+* **Web Integration**: There is a plan to expose data through web services or APIs. This is relevant to organisations looking to enhance their online presence and provide location-based services.
+* **Version Control**: Maintaining a version history and audit trails of changes is crucial.
+* **Data Quality**: Ensuring data quality and enforcing consistency standards is a priority.
+* **Enterprise-Level Management**: Centralised data management is necessary, irrespective of organisation size.
 
 
 In this article I will show you how you can create a geometry table in Microsoft SQL Server and how you can populate this dataset with a simple FME pipeline. If you want to know a bit more about SQL Spatial 101, I recommend you to read this article [here](https://www.red-gate.com/simple-talk/databases/sql-server/t-sql-programming-sql-server/introduction-sql-server-spatial-data/).
