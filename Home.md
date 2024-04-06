@@ -1,1 +1,1 @@
-Welcome to the SQL wiki!
+Welcome to the _Coding_ learning page!
