@@ -2,13 +2,15 @@ In Microsoft Fabric, the type of license acquired dictates the capacity accessib
 
 In the context of data warehouse operations, **CUs are largely consumed during data read and write processes**. As a result, `the cost of your Fabric analytics solution is significantly influenced by queries run in the data warehouse` and the related file operations with OneLake storage.
 
-#  Capacity Metrics
+# Monitoring Capacity Metrics
+
+## Capacity Metrics
 
 Microsoft Fabric Capacity Metrics app is an app that an administrator can install in a Fabric environment and use to monitor capacity utilization.
 
 ![image](https://github.com/user-attachments/assets/6bc6098e-261f-4859-84f0-165d91ab1842)
 
-# Monitor Current Activity
+## Monitor Current Activity
 
 You can retrieve detailed information about current activities in the data warehouse by querying the dm_exec-* DMVs. For instance, using the query below returns details about the active requests in the database, ordered by the duration for which they have been executed. This can help identify long-running queries that can be optimised.
 
@@ -67,7 +69,46 @@ FROM queryinsights.frequently_run_queries
 ORDER BY number_of_runs DESC;
 ```
 
+# Data Warehouse Security
 
+## Dynamic Data Masking (DDM)
 
-Source: [Implement a data warehouse with Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/)
+It is a security feature that limits data exposure to nonprivileged users by obscuring sensitive information in real time. The data is not changed in the data source, instead, the masking rules are applied to the query results for nonprivileged users to only see a masked version of the data.
 
+DDM should be integrated into the company’s data security strategy, which involves effectively managing object-level security through SQL granular permissions and following the principle of least privilege.
+
+![image](https://github.com/user-attachments/assets/404f1362-bf9e-432f-873d-d68a4571de04)
+
+```sql
+-- For Email
+ALTER TABLE Customers
+ALTER COLUMN Email ADD MASKED WITH (FUNCTION = 'email()');
+
+-- For PhoneNumber
+ALTER TABLE Customers
+ALTER COLUMN PhoneNumber ADD MASKED WITH (FUNCTION = 'partial(3,"XXX-XXX-",4)');
+
+-- For CreditCardNumber
+ALTER TABLE Customers
+ALTER COLUMN CreditCardNumber ADD MASKED WITH (FUNCTION = 'partial(4,"XXXX-XXXX-XXXX-",4)');
+```
+
+**Before**
+```sql
+CustomerName: John Doe
+Email: johndoe@contoso.com
+PhoneNumber: 123-456-7890
+CreditCardNumber: 1234-5678-9012-3456
+```
+
+**After**
+```sql
+CustomerName: John Doe
+Email: j*****@contoso.com
+PhoneNumber: XXX-XXX-7890
+CreditCardNumber: XXXX-XXXX-XXXX-3456
+```
+
+Source: 
+* [Implement a data warehouse with Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/)
+* [Dynamic Data Masking](https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/2-explore-dynamic-data-masking)
