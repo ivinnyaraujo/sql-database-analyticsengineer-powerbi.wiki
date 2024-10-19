@@ -131,6 +131,7 @@ For instance, in a financial application, RLS can ensure that users only have ac
 
 RLS is enforced exclusively for users granted access to the data warehouse. If users have broader access to the entire lakehouse, RLS will not be applicable.
 
+[![Watch the video](https://img.youtube.com/vi/_gcPNOyrGgc/0.jpg)](https://www.youtube.com/watch?v=_gcPNOyrGgc)
 
 
 
