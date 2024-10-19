@@ -128,3 +128,4 @@ CreditCardNumber: XXXX-XXXX-XXXX-3456
 Source: 
 * [Implement a data warehouse with Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/)
 * [Dynamic Data Masking](https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/2-explore-dynamic-data-masking)
+* [Row-level Security](https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/3-implement-row-level-security)
