@@ -135,7 +135,15 @@ RLS is enforced exclusively for users granted access to the data warehouse. If u
 
 RLS in Power BI allows for the restriction of data access for specific users. Filters can be applied to limit access at the row level, and these filters can be configured within defined roles. In Power BI service, users with access to a workspace can also access the semantic models within that workspace. RLS restricts data access solely for users with Viewer permissions and does not apply to Admins, Members, or Contributors.
 
-Source: 
+## Column-level Security (CLS)
+
+Enables limiting access to specific columns to safeguard sensitive information, offering detailed control over who can view particular data elements, thereby enhancing the overall security of the data warehouse.
+
+In the healthcare sector, column-level security (CLS) can be applied to a table like _Patients_, which includes sensitive columns such as _MedicalHistory_. This information should only be accessible to authorised medical staff, such as doctors and nurses, in compliance with privacy regulations.
+
+
+
+# Source: 
 * [Implement a data warehouse with Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/)
 * [Dynamic Data Masking](https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/2-explore-dynamic-data-masking)
 * [Row-level Security](https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/3-implement-row-level-security)
