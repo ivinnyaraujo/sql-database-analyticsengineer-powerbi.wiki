@@ -1,17 +1,19 @@
 
-Store geospatial data in a geometry table might be a good idea when an organisation or individual requires some of the below:
+Storing geospatial data in a geometry table can be advantageous for organisations or individuals requiring the following:
 
-* **Complex Analysis**: They need to perform sophisticated geospatial analysis and queries, especially involving the integration of geospatial data with non-spatial data
-* **Data Integration**: When there is the need to integrate geospatial data seamlessly with other data types within a relational database, using a SQL geometry table is the preferred choice. This integration is valuable for any organisation where data from various sources needs to be correlated.
-* **Security**: Require strict data security measures and fine-grained access control.
-* **Scalability**: Anticipation of data growth and the need for scalability is present.
-* **Web Integration**: There is a plan to expose data through web services or APIs. This is relevant to organisations looking to enhance their online presence and provide location-based services.
-* **Version Control**: Maintaining a version history and audit trails of changes is crucial.
-* **Data Quality**: Ensuring data quality and enforcing consistency standards is a priority.
-* **Enterprise-Level Management**: Centralised data management is necessary, irrespective of organisation size.
+* **Complex Analysis**: The ability to conduct sophisticated geospatial analyses and queries, particularly those that integrate geospatial data with non-spatial data.
+* **Data Integration**: The need to seamlessly incorporate geospatial data with other data types in a relational database. A SQL geometry table is ideal for organisations that must correlate data from various sources.
+* **Security**: The requirement for stringent data security measures and fine-grained access control.
+* **Scalability**: The anticipation of data growth and the necessity for scalability.
+* **Web Integration**: Plans to expose data through web services or APIs, important for organisations aiming to enhance their online presence and offer location-based services.
+* **Version Control**: The importance of maintaining a version history and audit trails for changes made to the data.
+* **Data Quality**: A commitment to ensuring data quality and enforcing consistency standards.
+* **Enterprise-Level Management**: The need for centralised data management, regardless of the organisation’s size.
+* **SQL Spatial Features**: Utilising SQL Server's spatial features allows for advanced geospatial functions, such as distance calculations, spatial indexing, and geographic information system (GIS) capabilities, enhancing the overall analysis and management of geospatial data.
 
 
-In this article I will show you how you can create a geometry table in Microsoft SQL Server and how you can populate this dataset with a simple FME pipeline. If you want to know a bit more about SQL Spatial 101, I recommend you to read this article [here](https://www.red-gate.com/simple-talk/databases/sql-server/t-sql-programming-sql-server/introduction-sql-server-spatial-data/).
+
+In this article I will show you how you can create a geometry table in Microsoft SQL Server and how you can populate this dataset with a simple workflow using FME Form. If you want to know a bit more about SQL Spatial 101, I recommend you to read this article [here](https://www.red-gate.com/simple-talk/databases/sql-server/t-sql-programming-sql-server/introduction-sql-server-spatial-data/).
 
 ## Create Geometry Table at Microsoft SQL Server
 
@@ -65,6 +67,8 @@ This is how the geometry table will look like once it is populated:
 
 ## Create FME Pipeline to Extract WKT Values and Populate SQL Geometry Table
 
-The WKT geometry is extract in FME using the _GeometryExtractor_ transformer. Make sure to select _OCG Well Known Text_ in the _Geometry Encoding_ parameter. Using _Microsoft SQL Server Spatial_ Writer, we will insert the dataset to the existing table in SQL Server. See workflow below and available [here](https://github.com/ivinnyaraujo/FME/blob/main/Extracting%20geospatial%20data%20from%20a%20FGDB%20to%20a%20SQL%20Server%20geometry%20table_github.fmwt).
+The WKT geometry is extracted in FME using the _GeometryExtractor_ transformer. Make sure to select _OCG Well Known Text_ in the _Geometry Encoding_ parameter. Using _Microsoft SQL Server Spatial_ Writer, we will insert the dataset to the existing table in SQL Server. See workflow below and available [here](https://github.com/ivinnyaraujo/FME/blob/main/Extracting%20geospatial%20data%20from%20a%20FGDB%20to%20a%20SQL%20Server%20geometry%20table_github.fmwt).
 
 ![image](https://github.com/ivinnyaraujo/SQL/assets/93143603/892eecb6-d76f-4e05-9891-dd6c81a87538)
+
+_Before writing to SQL Server, ensure that the geometries comply with the standards set by the Open Geospatial Consortium (OGC). For more information, click [here](https://github.com/ivinnyaraujo/sql/wiki/Ensuring-SQL-Spatial-Compatibility:-Managing-Non%E2%80%90OGC-Geometries-in-ETL-Processes-with-FME-Form). Otherwise, these features will not be accepted by SQL Spatial._
