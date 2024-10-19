@@ -1,10 +1,24 @@
-In Microsoft Fabric, the type of license acquired dictates the capacity accessible to your organization, which serves as a resource pool for utilizing Fabric’s functionalities. The expenses associated with Fabric usage are based on **capacity units (CUs)**, with each action taken within the Fabric environment consuming a specific number of CUs, leading to billing for your organization. Therefore, it's essential to track capacity usage to effectively manage and anticipate costs.
+Microsoft Fabric is a comprehensive end-to-end solution for data integration, analytics, and management. It seamlessly combines data engineering, data warehousing, and real-time analytics into a single platform. With its robust tools, organisations can effectively manage the entire data lifecycle and derive valuable insights for informed decision-making. Below is a summary of key highlights for working with Microsoft Fabric.
 
-In the context of data warehouse operations, **CUs are largely consumed during data read and write processes**. As a result, `the cost of your Fabric analytics solution is significantly influenced by queries run in the data warehouse` and the related file operations with OneLake storage.
+# Unlocking the Power of Unified Data Access
+
+## Creating Shortcuts in a Lakehouse
+
+Creating shortcuts to consolidate data from multiple sources into a single lakehouse within Microsoft Fabric can significantly enhance data management and analytics. By utilizing shortcuts, organizations can seamlessly pull data from various sources—such as on-premises databases, cloud storage, and third-party applications—into a unified lakehouse environment. This approach not only simplifies data access but also eliminates the need for data duplication, saving storage costs and reducing maintenance complexities.
+
+The advantages of using shortcuts in a lakehouse include improved data consistency and real-time access to updated information. Since these shortcuts reference the original data sources, any changes are immediately reflected in the lakehouse, ensuring analytics are based on the latest data. This integration facilitates collaboration across teams and enhances analytical capabilities within Microsoft Fabric, driving greater business value.
+
+See below a video on how to create a shortcut to a table in a Fabric warehouse into the lakehouse. This allows us to later on query the data using SQL analytics endpoint.
+
+https://github.com/user-attachments/assets/f8445d54-fddd-4286-9da5-f0bfbf84fccb
 
 # Monitoring Capacity Metrics
 
 ## Capacity Metrics
+
+In Microsoft Fabric, the type of license acquired dictates the capacity accessible to your organization, which serves as a resource pool for utilizing Fabric’s functionalities. The expenses associated with Fabric usage are based on **capacity units (CUs)**, with each action taken within the Fabric environment consuming a specific number of CUs, leading to billing for your organization. Therefore, it's essential to track capacity usage to effectively manage and anticipate costs.
+
+In the context of data warehouse operations, **CUs are largely consumed during data read and write processes**. As a result, `the cost of your Fabric analytics solution is significantly influenced by queries run in the data warehouse` and the related file operations with OneLake storage.
 
 Microsoft Fabric Capacity Metrics app is an app that an administrator can install in a Fabric environment and use to monitor capacity utilization.
 
