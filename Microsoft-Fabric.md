@@ -125,6 +125,13 @@ CreditCardNumber: XXXX-XXXX-XXXX-3456
 
 ## Row-level Security
 
+Row-Level Security (RLS) is a feature that enables precise control over access to specific rows in a table based on group membership or execution context.
+
+For instance, in a financial application, RLS can ensure that users only have access to transaction records relevant to their own accounts. This allows each user to manage their transactions independently while safeguarding the privacy of other users' financial information.
+
+
+
+
 Source: 
 * [Implement a data warehouse with Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/)
 * [Dynamic Data Masking](https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/2-explore-dynamic-data-masking)
