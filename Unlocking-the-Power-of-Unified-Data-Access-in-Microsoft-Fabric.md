@@ -4,7 +4,7 @@ Creating shortcuts to consolidate data from multiple sources into a single lakeh
 
 The advantages of using shortcuts in a lakehouse include improved data consistency and real-time access to updated information. Since these shortcuts reference the original data sources, any changes are immediately reflected in the lakehouse, ensuring analytics are based on the latest data. This integration facilitates collaboration across teams and enhances analytical capabilities within Microsoft Fabric, driving greater business value.
 
-See below a video where we create a shortcut to a table in a Fabric warehouse into the lakehouse.
+See below a video where we create a shortcut to a table in a Fabric warehouse into the lakehouse. This allows us to later on query the data using SQL analytics endpoint.
 
 https://github.com/user-attachments/assets/f8445d54-fddd-4286-9da5-f0bfbf84fccb
 
