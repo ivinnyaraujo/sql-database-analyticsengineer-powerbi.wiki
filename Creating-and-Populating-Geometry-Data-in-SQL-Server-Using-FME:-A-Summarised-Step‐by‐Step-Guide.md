@@ -71,4 +71,4 @@ The WKT geometry is extracted in FME using the _GeometryExtractor_ transformer. 
 
 ![image](https://github.com/ivinnyaraujo/SQL/assets/93143603/892eecb6-d76f-4e05-9891-dd6c81a87538)
 
-_Before writing to SQL Server, ensure that the geometries comply with the standards set by the Open Geospatial Consortium (OGC). For more information, click [here](https://github.com/ivinnyaraujo/sql/wiki/Ensuring-SQL-Spatial-Compatibility:-Managing-Non%E2%80%90OGC-Geometries-in-ETL-Processes-with-FME-Form). Otherwise, these features will not be accepted by SQL Spatial._
+>_Before writing to SQL Server, ensure that the geometries comply with the standards set by the Open Geospatial Consortium (OGC). For more information, click [here](https://github.com/ivinnyaraujo/sql/wiki/Ensuring-SQL-Spatial-Compatibility:-Managing-Non%E2%80%90OGC-Geometries-in-ETL-Processes-with-FME-Form). Otherwise, these features will not be accepted by SQL Spatial._
