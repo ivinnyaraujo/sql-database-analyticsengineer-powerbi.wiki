@@ -123,7 +123,7 @@ PhoneNumber: XXX-XXX-7890
 CreditCardNumber: XXXX-XXXX-XXXX-3456
 ```
 
-## Data Warehouse Row-level Security
+## Row-level Security
 
 Row-Level Security (RLS) is a feature that enables precise control over access to specific rows in a table based on group membership or execution context.
 
