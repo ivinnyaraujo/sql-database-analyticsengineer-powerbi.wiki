@@ -123,11 +123,13 @@ PhoneNumber: XXX-XXX-7890
 CreditCardNumber: XXXX-XXXX-XXXX-3456
 ```
 
-## Row-level Security
+## Data Warehouse Row-level Security
 
 Row-Level Security (RLS) is a feature that enables precise control over access to specific rows in a table based on group membership or execution context.
 
 For instance, in a financial application, RLS can ensure that users only have access to transaction records relevant to their own accounts. This allows each user to manage their transactions independently while safeguarding the privacy of other users' financial information.
+
+RLS is enforced exclusively for users granted access to the data warehouse. If users have broader access to the entire lakehouse, RLS will not be applicable.
 
 
 
