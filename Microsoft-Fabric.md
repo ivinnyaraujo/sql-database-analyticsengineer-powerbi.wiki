@@ -83,7 +83,7 @@ FROM queryinsights.frequently_run_queries
 ORDER BY number_of_runs DESC;
 ```
 
-# Data Warehouse Security
+# Data Warehouse Security Best Practices
 
 ## Dynamic Data Masking (DDM)
 
@@ -122,6 +122,8 @@ Email: j*****@contoso.com
 PhoneNumber: XXX-XXX-7890
 CreditCardNumber: XXXX-XXXX-XXXX-3456
 ```
+
+## Row-level Security
 
 Source: 
 * [Implement a data warehouse with Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/)
