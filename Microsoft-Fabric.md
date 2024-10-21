@@ -151,7 +151,34 @@ Scalable data models are essential for managing large datasets effectively, part
 * Capacity to handle increasing data volume
 * Reduced complexity for easier management
 
+It’s essential to carry out as much data preparation as possible before the data reaches Power BI. Transforming data at the source ensures consistency for all solutions built on that data and reduces the processing needed in Power BI.
 
+
+## The Power of Fact and Dimensional Models
+
+**Fact** and **dimension** tables are key components of data modelling in Power BI. Fact tables store quantitative data, such as sales amounts or transaction counts, while dimension tables contain descriptive attributes that provide context to the facts, such as product names, dates, and customer information. The **_star schema_** arranges these tables in a way that resembles a star, with fact tables at the centre and dimension tables surrounding them. In contrast, the **_snowflake schema_** normalises dimension tables into additional related tables, creating a more complex structure but helping reducing data redundancy.
+
+### Avoiding wide tables in Power BI is important for several reasons:
+
+* Performance: Wide tables can slow down query performance and increase the load time of reports. Power BI handles narrower tables more efficiently, enabling quicker data processing.
+
+* Manageability: Wide tables with many columns can become cumbersome to manage, making it harder to understand relationships and perform data transformations. Narrower tables promote clarity and organisation.
+
+* Storage Efficiency: Wide tables often require more storage space, which can lead to increased costs and inefficiencies. Using narrower tables optimises storage use.
+
+* Scalability: As data grows, wide tables may become unmanageable. A star schema with fact and dimension tables allows for easier scaling and adaptation to changing data needs.
+
+### Advantages of Using Fact and Dimension Tables:
+
+* Data Organisation: Fact tables store quantitative data (e.g., sales figures), while dimension tables contain descriptive attributes (e.g., product names, dates). This separation helps maintain a clean and logical structure.
+
+* Improved Query Performance: Using a star schema with fact and dimension tables can significantly enhance query performance. Aggregating data in fact tables and using dimensions for filtering reduces the complexity of queries.
+
+* Simplified Reporting: With a clear distinction between facts and dimensions, creating reports becomes easier, allowing users to analyse data more intuitively.
+
+* Flexibility and Scalability: The star schema design allows for easy addition of new dimensions or facts without overhauling the entire model, making it more adaptable to business changes.
+
+* Enhanced Data Integrity: Dimension tables help ensure consistent and accurate data representation across the model, reducing redundancy and potential errors.
 
 # Source: 
 * [Implement a data warehouse with Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/)
