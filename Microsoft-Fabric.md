@@ -139,7 +139,17 @@ RLS in Power BI allows for the restriction of data access for specific users. Fi
 
 Enables limiting access to specific columns to safeguard sensitive information, offering detailed control over who can view particular data elements, thereby enhancing the overall security of the data warehouse.
 
-In the healthcare sector, column-level security (CLS) can be applied to a table like _Patients_, which includes sensitive columns such as _MedicalHistory_. This information should only be accessible to authorised medical staff, such as doctors and nurses, in compliance with privacy regulations.
+In the healthcare sector, column-level security (CLS) can be applied to a table like _Patients_, which includes sensitive columns such as _MedicalHistory_. In compliance with privacy regulations, this information should only be accessible to authorised medical staff, such as doctors and nurses.
+
+# Understand scalability in Power BI 
+
+## Importance of Scalable Models
+
+Scalable data models are essential for managing large datasets effectively, particularly in enterprise environments. This involves creating models that can grow alongside data volume while maintaining performance. Key aspects of scalability include:
+
+* Flexibility to accommodate changes
+* Capacity to handle increasing data volume
+* Reduced complexity for easier management
 
 
 
@@ -148,3 +158,4 @@ In the healthcare sector, column-level security (CLS) can be applied to a table 
 * [Dynamic Data Masking](https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/2-explore-dynamic-data-masking)
 * [Row-level Security](https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/3-implement-row-level-security)
 * [Row-level security (RLS) with Power BI](https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security)
+* [Secure a Microsoft Fabric data warehouse](https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/06d-secure-data-warehouse.html)
