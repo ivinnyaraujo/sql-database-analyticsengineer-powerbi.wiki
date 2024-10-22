@@ -196,3 +196,4 @@ Scalability and effective management of large datasets in Power BI are entirely 
 * [Row-level Security](https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/3-implement-row-level-security)
 * [Row-level security (RLS) with Power BI](https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security)
 * [Secure a Microsoft Fabric data warehouse](https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/06d-secure-data-warehouse.html)
+* [Configure large datasets](https://learn.microsoft.com/en-us/training/modules/understand-scalability-power-bi/4-configure-large-datasets)
