@@ -153,6 +153,7 @@ Scalable data models are essential for managing large datasets effectively, part
 
 It’s essential to carry out as much data preparation as possible before the data reaches Power BI. Transforming data at the source ensures consistency for all solutions built on that data and reduces the processing needed in Power BI.
 
+Scalability and effective management of large datasets in Power BI are entirely achievable. By employing the right model framework, constructing a robust data model, and leveraging Power BI Premium features like large dataset storage, high-performance enterprise reporting can be enabled within the platform.
 
 ## The Power of Fact and Dimensional Models
 
@@ -179,6 +180,15 @@ It’s essential to carry out as much data preparation as possible before the da
 * Flexibility and Scalability: The star schema design allows for easy addition of new dimensions or facts without overhauling the entire model, making it more adaptable to business changes.
 
 * Enhanced Data Integrity: Dimension tables help ensure consistent and accurate data representation across the model, reducing redundancy and potential errors.
+
+## Configure Large Datasets in Power BI
+
+* Power BI datasets uses a highly compressed, in-memory cache for optimised query performance, often necessitating Power BI Premium for enterprise deployment.
+* When the large dataset storage format is enabled, dataset sizes are only limited by the capacity size or a maximum set by the administrator, unlike Power BI Premium, which is limited to 10 GB after compression if a large dataset storage format isn't enabled.
+
+![image](https://github.com/user-attachments/assets/0f3b917f-5d34-4576-b984-afd6fc9d1364)
+
+* Enabling the large dataset format enhances user interactivity and allows data to grow beyond the 10-GB limit, while also improving XMLA write operation performance, even for smaller datasets.
 
 # Source: 
 * [Implement a data warehouse with Microsoft Fabric](https://learn.microsoft.com/en-us/training/paths/work-with-data-warehouses-using-microsoft-fabric/)
