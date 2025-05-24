@@ -11,14 +11,171 @@ You can create a shared a calendar table using:
 * Power Query
 
 # Source Data
+In some cases, the source database or data warehouse may already include a well-structured date table. These tables often contain useful attributes such as:
+
+* Public holidays
+* Calendar vs. financial year breakdowns
+* Weekday and weekend identification
+
+If such a table exists, it’s best to use it directly in Power BI semantic models to ensure consistency across the organisation’s reports. However, if no such table is available, you can create one yourself. Below are examples for both Azure SQL Database and Microsoft Fabric, tailored for New Zealand, including public holidays and weekend logic.
+
+## Creating a Date Table in Azure SQL
+This example creates a dynamic date table covering a rolling 8-year window: 4 full years in the past, the current year, and 3 years into the future. It is recommended to refresh this table annually and index the Date column for better performance.
+
+<details>
+<summary><strong> Click to expand: SQL Script to Create Dynamic NZ Date Table</strong></summary>
+
+```sql
+-- Author: Ivy Araujo
+-- Creates a DateTable for use in PBI Semantic Models. It includes calendar, fiscal, and offset values,
+-- along with dynamic calculation of New Zealand public holidays based on known patterns.
+-- This table spans from four years before today to three years after today.
+-- The weekday logic assumes DATEFIRST = 1 (Monday = 1, Sunday = 7).
+-- Public holiday calculations are simplified and do not include regional holidays (e.g., Provincial Anniversary Days).
+-- Schedule this script to refresh annually
+
+-- Create Date Dimension Table
+CREATE TABLE dbo.DateTable (
+    Date DATE PRIMARY KEY,
+    Year INT,
+    StartOfYear DATE,
+    EndOfYear DATE,
+    YearMonthNumber INT,
+    YearMonthName NVARCHAR(20),
+    Month INT,
+    StartOfMonth DATE,
+    EndOfMonth DATE,
+    DaysInMonth INT,
+    MonthName NVARCHAR(20),
+    MonthNameShort NVARCHAR(10),
+    StartOfFortnight DATE,
+    EndOfFortnight DATE,
+    WeekOfYear INT,
+    WeekOfMonth INT,
+    StartOfWeek DATE,
+    EndOfWeek DATE,
+    Day INT,
+    DayName NVARCHAR(20),
+    DayNameShort NVARCHAR(10),
+    DayOfWeek INT,
+    DayOfYear INT,
+    FiscalYear INT,
+    FiscalQuarter INT,
+    FiscalMonth INT,
+    DayOffset INT,
+    WeekOffset INT,
+    FortnightOffset INT,
+    MonthOffset INT,
+    YearOffset INT,
+    IsWeekend BIT,
+    IsPublicHoliday BIT
+);
+
+-- Define Date Range
+DECLARE @StartDate DATE = DATEADD(YEAR, -4, DATEFROMPARTS(YEAR(GETDATE()), 1, 1));
+DECLARE @EndDate DATE = DATEADD(YEAR, 3, DATEFROMPARTS(YEAR(GETDATE()), 12, 31));
+
+-- Create table for dynamic NZ Public Holidays (rules-based for key holidays)
+DECLARE @PublicHolidays TABLE (HolidayDate DATE);
+
+-- Populate public holidays from @StartDate to @EndDate
+DECLARE @Year INT = YEAR(@StartDate);
+
+WHILE @Year <= YEAR(@EndDate)
+BEGIN
+    INSERT INTO @PublicHolidays
+    SELECT * FROM (
+        SELECT 
+            DATEFROMPARTS(@Year, 1, 1) UNION ALL
+            SELECT DATEFROMPARTS(@Year, 1, 2) UNION ALL
+            SELECT DATEFROMPARTS(@Year, 2, 6) UNION ALL
+            SELECT DATEFROMPARTS(@Year, 4, 25) UNION ALL
+            SELECT DATEADD(DAY, (8 - DATEPART(WEEKDAY, DATEFROMPARTS(@Year, 6, 1))) % 7, DATEFROMPARTS(@Year, 6, 1)) UNION ALL
+            SELECT DATEADD(DAY, ((8 - DATEPART(WEEKDAY, DATEFROMPARTS(@Year, 10, 1))) % 7) + 21, DATEFROMPARTS(@Year, 10, 1)) UNION ALL
+            SELECT DATEFROMPARTS(@Year, 12, 25) UNION ALL
+            SELECT DATEFROMPARTS(@Year, 12, 26)
+    ) AS Holidays;
+
+    -- Good Friday and Easter Monday
+    DECLARE @a INT = @Year % 19;
+    DECLARE @b INT = FLOOR(@Year / 100);
+    DECLARE @c INT = @Year % 100;
+    DECLARE @d INT = FLOOR(@b / 4);
+    DECLARE @e INT = @b % 4;
+    DECLARE @f INT = FLOOR((@b + 8) / 25);
+    DECLARE @g INT = FLOOR((@b - @f + 1) / 3);
+    DECLARE @h INT = (19 * @a + @b - @d - @g + 15) % 30;
+    DECLARE @i INT = FLOOR(@c / 4);
+    DECLARE @k INT = @c % 4;
+    DECLARE @l INT = (32 + 2 * @e + 2 * @i - @h - @k) % 7;
+    DECLARE @m INT = FLOOR((@a + 11 * @h + 22 * @l) / 451);
+    DECLARE @month INT = FLOOR((@h + @l - 7 * @m + 114) / 31);
+    DECLARE @day INT = ((@h + @l - 7 * @m + 114) % 31) + 1;
+
+    DECLARE @EasterSunday DATE = DATEFROMPARTS(@Year, @month, @day);
+    DECLARE @GoodFriday DATE = DATEADD(DAY, -2, @EasterSunday);
+    DECLARE @EasterMonday DATE = DATEADD(DAY, 1, @EasterSunday);
+
+    INSERT INTO @PublicHolidays (HolidayDate)
+    VALUES (@GoodFriday), (@EasterMonday);
+
+    SET @Year += 1;
+END
+
+-- Insert Data into DateTable
+DECLARE @CurrentDate DATE = @StartDate;
+
+WHILE @CurrentDate <= @EndDate
+BEGIN
+    INSERT INTO dbo.DateTable
+    SELECT 
+        @CurrentDate,
+        YEAR(@CurrentDate),
+        DATEFROMPARTS(YEAR(@CurrentDate), 1, 1),
+        DATEFROMPARTS(YEAR(@CurrentDate), 12, 31),
+        YEAR(@CurrentDate) * 100 + MONTH(@CurrentDate),
+        FORMAT(@CurrentDate, 'yyyy MMMM'),
+        MONTH(@CurrentDate),
+        DATEFROMPARTS(YEAR(@CurrentDate), MONTH(@CurrentDate), 1),
+        EOMONTH(@CurrentDate),
+        DAY(EOMONTH(@CurrentDate)),
+        DATENAME(MONTH, @CurrentDate),
+        LEFT(DATENAME(MONTH, @CurrentDate), 3),
+        DATEADD(DAY, -((DATEPART(WEEKDAY, @CurrentDate) + 5) % 14), @CurrentDate),
+        DATEADD(DAY, 13 - ((DATEPART(WEEKDAY, @CurrentDate) + 5) % 14), @CurrentDate),
+        DATEPART(WEEK, @CurrentDate),
+        (DATEPART(DAY, @CurrentDate) - 1) / 7 + 1,
+        DATEADD(DAY, 1 - DATEPART(WEEKDAY, @CurrentDate), @CurrentDate),
+        DATEADD(DAY, 7 - DATEPART(WEEKDAY, @CurrentDate), @CurrentDate),
+        DAY(@CurrentDate),
+        DATENAME(WEEKDAY, @CurrentDate),
+        LEFT(DATENAME(WEEKDAY, @CurrentDate), 3),
+        DATEPART(WEEKDAY, @CurrentDate),
+        DATEPART(DAYOFYEAR, @CurrentDate),
+        CASE WHEN MONTH(@CurrentDate) >= 7 THEN YEAR(@CurrentDate) ELSE YEAR(@CurrentDate) - 1 END,
+        CASE 
+            WHEN MONTH(@CurrentDate) BETWEEN 7 AND 9 THEN 1
+            WHEN MONTH(@CurrentDate) BETWEEN 10 AND 12 THEN 2
+            WHEN MONTH(@CurrentDate) BETWEEN 1 AND 3 THEN 3
+            ELSE 4
+        END,
+        CASE WHEN MONTH(@CurrentDate) >= 7 THEN MONTH(@CurrentDate) - 6 ELSE MONTH(@CurrentDate) + 6 END,
+        DATEDIFF(DAY, @StartDate, @CurrentDate),
+        DATEDIFF(WEEK, @StartDate, @CurrentDate),
+        DATEDIFF(WEEK, @StartDate, @CurrentDate) / 2,
+        DATEDIFF(MONTH, @StartDate, @CurrentDate),
+        DATEDIFF(YEAR, @StartDate, @CurrentDate),
+        CASE WHEN DATEPART(WEEKDAY, @CurrentDate) IN (1, 7) THEN 1 ELSE 0 END,
+        CASE WHEN EXISTS (SELECT 1 FROM @PublicHolidays WHERE HolidayDate = @CurrentDate) THEN 1 ELSE 0 END;
+
+    SET @CurrentDate = DATEADD(DAY, 1, @CurrentDate);
+END;
+```
+
+</details>
 
 
-
-
-
-
-
-
+An enterprise-grade calendar table is typically well-structured and offers a more robust, scalable solution. If such a table already exists, it is highly recommended to incorporate it directly into any new semantic model. Recreating it using tools like Power Query should be avoided, especially when the existing table is centrally maintained and shared across multiple systems beyond Power BI. This approach promotes consistency, minimises duplication, and ensures alignment across the organisation’s reporting and analytics ecosystem.
 
 
 
