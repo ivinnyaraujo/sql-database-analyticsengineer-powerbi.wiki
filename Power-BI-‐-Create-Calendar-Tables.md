@@ -174,8 +174,9 @@ END;
 
 </details>
 
+![image](https://github.com/user-attachments/assets/7c4b7dae-bd53-426c-b70d-dfa8c3718635)
 
-An enterprise-grade calendar table is typically well-structured and offers a more robust, scalable solution. If such a table already exists, it is highly recommended to incorporate it directly into any new semantic model. Recreating it using tools like Power Query should be avoided, especially when the existing table is centrally maintained and shared across multiple systems beyond Power BI. This approach promotes consistency, minimises duplication, and ensures alignment across the organisation’s reporting and analytics ecosystem.
+An enterprise date table is typically well-structured and offers a more robust, scalable solution. If such a table already exists, it is highly recommended to incorporate it directly into any new semantic model. Recreating it using tools like Power Query should be avoided, especially when the existing table is centrally maintained and shared across multiple systems beyond Power BI. This approach promotes consistency, minimises duplication, and ensures alignment across the organisation’s reporting and analytics ecosystem.
 
 ## DAX
 
