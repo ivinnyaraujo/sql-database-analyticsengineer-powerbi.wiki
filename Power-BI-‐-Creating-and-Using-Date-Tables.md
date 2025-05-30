@@ -15,7 +15,7 @@ In some cases, the source database or data warehouse may already include a well-
 
 * Public holidays
 * Calendar vs. financial year breakdowns
-* Weekday and weekend identification
+* Weekday VS. weekend
 
 If such a table exists, it’s best to use it directly in Power BI semantic models to ensure consistency across the organisation’s reports. However, if no such table is available, you can create one yourself. Below are examples for both Azure SQL Database and Microsoft Fabric, tailored for New Zealand, including public holidays and weekend logic.
 
