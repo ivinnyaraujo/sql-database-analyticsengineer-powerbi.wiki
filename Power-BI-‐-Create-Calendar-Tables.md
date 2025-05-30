@@ -23,7 +23,7 @@ If such a table exists, it’s best to use it directly in Power BI semantic mode
 This example creates a dynamic date table covering a rolling 8-year window: 4 full years in the past, the current year, and 3 years into the future. It is recommended to refresh this table annually and index the Date column for better performance.
 
 <details>
-<summary><strong> Click to expand: SQL Script to Create Dynamic NZ Date Table</strong></summary>
+<summary><strong> Click to expand: SQL Query to Create NZ Date Table</strong></summary>
 
 ```sql
 -- Author: Ivy Araujo
@@ -84,16 +84,15 @@ DECLARE @Year INT = YEAR(@StartDate);
 WHILE @Year <= YEAR(@EndDate)
 BEGIN
     INSERT INTO @PublicHolidays
-    SELECT * FROM (
-        SELECT 
-            DATEFROMPARTS(@Year, 1, 1) UNION ALL
-            SELECT DATEFROMPARTS(@Year, 1, 2) UNION ALL
-            SELECT DATEFROMPARTS(@Year, 2, 6) UNION ALL
-            SELECT DATEFROMPARTS(@Year, 4, 25) UNION ALL
-            SELECT DATEADD(DAY, (8 - DATEPART(WEEKDAY, DATEFROMPARTS(@Year, 6, 1))) % 7, DATEFROMPARTS(@Year, 6, 1)) UNION ALL
-            SELECT DATEADD(DAY, ((8 - DATEPART(WEEKDAY, DATEFROMPARTS(@Year, 10, 1))) % 7) + 21, DATEFROMPARTS(@Year, 10, 1)) UNION ALL
-            SELECT DATEFROMPARTS(@Year, 12, 25) UNION ALL
-            SELECT DATEFROMPARTS(@Year, 12, 26)
+    SELECT HolidayDate FROM (
+        SELECT DATEFROMPARTS(@Year, 1, 1) AS HolidayDate UNION ALL -- New Year's Day
+        SELECT DATEFROMPARTS(@Year, 1, 2) AS HolidayDate UNION ALL -- Day after New Year's
+        SELECT DATEFROMPARTS(@Year, 2, 6) AS HolidayDate UNION ALL -- Waitangi Day
+        SELECT DATEFROMPARTS(@Year, 4, 25) AS HolidayDate UNION ALL -- ANZAC Day
+        SELECT DATEADD(DAY, (8 - DATEPART(WEEKDAY, DATEFROMPARTS(@Year, 6, 1))) % 7, DATEFROMPARTS(@Year, 6, 1)) AS HolidayDate UNION ALL -- Queen's Birthday (1st Monday in June)
+        SELECT DATEADD(DAY, ((8 - DATEPART(WEEKDAY, DATEFROMPARTS(@Year, 10, 1))) % 7) + 21, DATEFROMPARTS(@Year, 10, 1)) AS HolidayDate UNION ALL -- Labour Day (4th Monday in October)
+        SELECT DATEFROMPARTS(@Year, 12, 25) AS HolidayDate UNION ALL -- Christmas
+        SELECT DATEFROMPARTS(@Year, 12, 26) AS HolidayDate -- Boxing Day
     ) AS Holidays;
 
     -- Good Friday and Easter Monday
@@ -170,6 +169,7 @@ BEGIN
 
     SET @CurrentDate = DATEADD(DAY, 1, @CurrentDate);
 END;
+
 ```
 
 </details>
