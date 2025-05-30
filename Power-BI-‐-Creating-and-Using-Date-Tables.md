@@ -254,5 +254,6 @@ Right-click the name of the table > select _Mark as date table_. This will remov
 ![image](https://github.com/user-attachments/assets/d7a97eb7-588b-4f34-b267-f5a5e59d7f16)
 
 
-# Source
+# Source & Demo fILE
 * [Microsoft Learn - Create a date table](https://learn.microsoft.com/en-us/training/modules/design-model-power-bi/3-date-table)
+* [Create date tables in DAX and Power Query.zip](https://github.com/user-attachments/files/20514995/Create.date.tables.in.DAX.and.Power.Query.zip)
