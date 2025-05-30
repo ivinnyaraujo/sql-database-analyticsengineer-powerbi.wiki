@@ -179,9 +179,74 @@ END;
 An enterprise date table is typically well-structured and offers a more robust, scalable solution. If such a table already exists, it is highly recommended to incorporate it directly into any new semantic model. Recreating it using tools like Power Query should be avoided, especially when the existing table is centrally maintained and shared across multiple systems beyond Power BI. This approach promotes consistency, minimises duplication, and ensures alignment across the organisation’s reporting and analytics ecosystem.
 
 ## DAX
+To build a standard date table in Power BI, we can use either CALENDAR() or CALENDARAUTO() DAX functions.
+
+* CALENDAR() generates a continuous range of dates between a specified start and end date.
+* CALENDARAUTO(), automatically determines the date range based on the data in the model.
+
+In this example, we’ll use CALENDAR() to define a fixed date range starting from 01/01/2018 to 31/12/2028. To create the table:
+
+* In Power BI Desktop, go to Modeling > New Table
+
+1. 
+```sql
+DateTable_DAX = CALENDAR(DATE(2018, 01, 01), DATE(2028, 12, 31))
+```
+
+2. Year
+```sql
+Year = YEAR(DateTable_DAX[Date])
+```
+
+3. Month Number
+```sql
+MonthNum = MONTH(DateTable_DAX[Date])
+```
+
+4. Week Number
+```sql
+WeekNum = WEEKNUM(DateTable_DAX[Date])
+```
+
+5. WeekDay
+```sql
+WeekDay = FORMAT(DateTable_DAX[Date], "DDDD")
+```
+
+6. Month
+```sql
+Month = FORMAT(DateTable_DAX[Date], "MMMM")
+```
+
+Once created, this table is now part of the semantic model, but to fully integrate it, the relationship needs to be created.
 
 ## Power Query
 
+Using Power Query (M) to create a date table is often preferred over the DAX approach when performance is a priority, especially for large datasets, or when more advanced transformations, such as custom fiscal calendars or holiday logic are required. It also offers easier integration with external data sources and a more intuitive, visual interface for users less familiar with DAX. Additionally, Power Query enables better reusability across reports and helps maintain a cleaner, more efficient semantic model by generating the table during data load rather than at runtime.
+
+* In the Queries pane on the left, right-click in the blank area and choose New Query > Blank Query from the context menu.
+
+![image](https://github.com/user-attachments/assets/dff71f54-4764-4197-a65a-b5cf5265276b)
+
+![image](https://github.com/user-attachments/assets/ed9ca6bd-f9ea-4398-9058-f400d7427844)
+
+```sql
+= List.Dates(#date(2018,01,01), 365*10, #duration(1,0,0,0))
+```
+
+* Transform > To Table (converts from Source to Table)
+
+![image](https://github.com/user-attachments/assets/e109b01b-53ac-40b9-8860-0d6e03bfb1d5)
+
+![image](https://github.com/user-attachments/assets/d4582d62-4266-450d-8f26-60fe82681594)
+
+* Add columns to see dates in terms of year, month, week, and day so that it is possible to build a hierarchy in the visuals.
+
+1. Change the column type to Date type.
+![image](https://github.com/user-attachments/assets/bff9535d-f320-44bd-b3e8-08500838c71f)
+
+2. Add Column > select the drop-down menu under Date > and then select Year, Month and so on.
+![image](https://github.com/user-attachments/assets/03840f52-0a41-4f44-98b9-509a4d3c5e00)
 
 
 # Source
