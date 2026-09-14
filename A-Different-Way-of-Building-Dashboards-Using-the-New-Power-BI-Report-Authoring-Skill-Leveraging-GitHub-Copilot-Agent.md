@@ -90,11 +90,11 @@ Copy this plugin json file https://github.com/microsoft/skills-for-fabric/blob/m
 <br><br>
 
 This plugin will install the 5 skills below:
-•  semantic-model-authoring 
-•  powerbi-report-planning 
-•  powerbi-report-design 
-•  powerbi-report-authoring 
-•  powerbi-report-management
+•  `semantic-model-authoring`
+•  `powerbi-report-planning`
+•  `powerbi-report-design`
+•  `powerbi-report-authoring`
+•  `powerbi-report-management`
 
 Re start copilot completely `/exit` and start a fresh session `copilot`. Then `/env` and check all skills installed
 <br><br>
