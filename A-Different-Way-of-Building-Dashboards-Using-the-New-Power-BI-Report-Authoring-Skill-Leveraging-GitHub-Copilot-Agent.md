@@ -96,7 +96,7 @@ This plugin will install the 5 skills below:
 •  powerbi-report-authoring 
 •  powerbi-report-management
 
-Re start copilot completely `/exit` and start a fresh session “copilot”. Then “/env” and check all skills installed
+Re start copilot completely `/exit` and start a fresh session `copilot`. Then `/env` and check all skills installed
 <br><br>
 <img width="940" height="502" alt="image" src="https://github.com/user-attachments/assets/7bb4d824-51ed-4b96-a64e-1b59a916d68c" />
 
