@@ -109,7 +109,7 @@ Fabric Power BI skills are now available and GitHub Copilot agent can use them.
 # Testing Power BI Report Authoring Skill with GitHub Copilot Agent
 ## Create a PBIP File and Prepare Your Environment
 
-### Step 1: Create a New Power BI Report
+### Create a New Power BI Report
 * Open Power BI Desktop.
 * Create a new empty report.
 * Connect the report to your existing semantic model in Fabric
@@ -119,7 +119,7 @@ _In this demo, we will use a thin report, where the semantic model is stored as 
 
 <img width="940" height="503" alt="image" src="https://github.com/user-attachments/assets/db0826e1-410a-4404-8317-e7d03accedb0" />
 
-### Step 2: Open a Command Line Interface
+### Open a Command Line Interface
 To use the Power BI Report Skills, you will need to work from a command line interface (CLI). In this tutorial, we will use PowerShell.
 
 * Open PowerShell.
