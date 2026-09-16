@@ -58,6 +58,8 @@ winget install GitHub.Copilot
 <br><br>
 <img width="904" height="451" alt="image" src="https://github.com/user-attachments/assets/8f41fb11-b46a-47a1-bee2-e57590763df2" />
 <br><br>
+<img width="940" height="470" alt="image" src="https://github.com/user-attachments/assets/95a9f407-d338-43ca-bad7-76afeae9e9ba" />
+<br><br>
 
 Now that GitHub Copilot CLI is installed, it's time to run it. Unlike a traditional desktop application, GitHub Copilot CLI runs directly inside a terminal such as PowerShell rather than opening its own window. Open PowerShell, run the command copilot, and then sign in when prompted.
 <br><br>
@@ -66,7 +68,9 @@ Now that GitHub Copilot CLI is installed, it's time to run it. Unlike a traditio
 
 <img width="940" height="774" alt="image" src="https://github.com/user-attachments/assets/3cb43f52-4b0d-4903-80a8-48ef4ad5c673" />
 <br><br>
+
 The next step is to install the Skills for Fabric marketplace so GitHub Copilot has access to the Power BI and Fabric skills we'll be using. Navigate to the [Skills for Fabric GitHub repository](https://github.com/microsoft/skills-for-fabric/tree/main) and copy the installation command shown in the setup instructions. Then paste it into your Copilot CLI session to register the marketplace.
+
 <br><br>
 <img width="940" height="412" alt="image" src="https://github.com/user-attachments/assets/bfe7784f-fd2b-4ba6-a52a-34fb753c40d1" />
 
@@ -101,3 +105,93 @@ Re start copilot completely `/exit` and start a fresh session `copilot`. Then `/
 <img width="940" height="502" alt="image" src="https://github.com/user-attachments/assets/7bb4d824-51ed-4b96-a64e-1b59a916d68c" />
 
 Fabric Power BI skills are now available and GitHub Copilot agent can use them.
+
+# Testing Power BI Report Authoring Skill with GitHub Copilot Agent
+## Create a PBIP File and Prepare Your Environment
+
+### Step 1: Create a New Power BI Report
+* Open Power BI Desktop.
+* Create a new empty report.
+* Connect the report to your existing semantic model in Fabric
+* Once the semantic model has loaded successfully, save the report as a Power BI Project (.pbip) file.
+
+_In this demo, we will use a thin report, where the semantic model is stored as a separate data asset and is not embedded within the report itself._
+
+<img width="940" height="503" alt="image" src="https://github.com/user-attachments/assets/db0826e1-410a-4404-8317-e7d03accedb0" />
+
+### Step 2: Open a Command Line Interface
+To use the Power BI Report Skills, you will need to work from a command line interface (CLI). In this tutorial, we will use PowerShell.
+
+* Open PowerShell.
+* Change the directory to the folder where the PBIP file is saved using the `cd` command.
+* Verify using `dir *.pbip`
+* Once your PowerShell session is pointing to the PBIP project directory, you are ready to install and use the Power BI Report Skills by entering `copilot`
+<br><br>
+
+<img width="940" height="468" alt="image" src="https://github.com/user-attachments/assets/45aa3d05-142e-452e-8207-340433475785" />
+<br><br>
+
+When prompted to trust files in the selected folder, click `Yes`. Once trusted, the PBIP project folder becomes the active working directory, enabling the Power BI skills to access and analyse the project files.
+
+> Tip: Keep Power BI Desktop and the Copilot CLI visible side by side. This makes it easier to track UI updates in Power BI and interact with Copilot at the same time.
+<br><br>
+
+Once you have navigated to the PBIP project folder, verify that Copilot can access the project files by asking `List all PBIP files in the current directory`. Copilot should return the PBIP files found in the current folder, confirming that the project is correctly configured and accessible.
+
+<br><br>
+
+<img width="940" height="526" alt="image" src="https://github.com/user-attachments/assets/a0d419af-749d-4054-bcbb-234961afc001" />
+
+<br><br>
+
+### Adding Semantic Model Details
+
+To get started, I prompted `Analyze the report definition in this PBIP and propose a modern executive dashboard design`. The below was the initial result. Because this was a thin report, the outcome highlighted an important limitation. The report definition contained no information about the underlying semantic model, which turned out to be critical for generating working visuals.
+While the Authoring Skill was able to propose a dashboard layout, many of the generated visuals contained broken field bindings. This happened because the skill could not access or discover the structure of the semantic model that was hosted separately in Fabric.
+<br><br>
+
+<img width="940" height="531" alt="image" src="https://github.com/user-attachments/assets/6d69dcca-0699-48da-b86f-4b0d7db5d39b" />
+
+<br><br>
+
+**Key takeaway**: The Authoring Skill works best when the PBIP project includes both the report and semantic model definitions. With access to the model structure, it can reliably create and modify data-bound visuals.
+
+When working with thin reports, where the semantic model is hosted separately in Fabric, the skill may generate visuals with broken field bindings because it cannot automatically discover the model metadata.
+
+**Recommendation**: When designing or modifying thin reports, clone the latest version of the semantic model repository alongside the PBIP project. This provides the context needed to generate accurate visual configurations and maintain valid field bindings.
+
+<br><br>
+<img width="940" height="446" alt="image" src="https://github.com/user-attachments/assets/d7908c7b-3e93-4f64-a1c5-6e416eee241c" />
+<br><br>
+
+<img width="680" height="300" alt="image" src="https://github.com/user-attachments/assets/19e9e8fb-9798-48fd-ad72-dc73926cf633" />
+<br><br>
+
+After adding the semantic model definition to the project folder, Copilot was able to understand the model's structure, even though it remained a separate Fabric asset from the thin report. This additional context enabled the Authoring Skill to generate and modify visuals more reliably.
+<br><br>
+
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/b58b5365-ecaf-49fe-8100-7a1435178c04" />
+
+<img width="899" height="766" alt="image" src="https://github.com/user-attachments/assets/8c8fb8c2-eaac-4756-889a-f034a0376703" />
+<br><br>
+
+### Getting it to look good
+Once the report structure was working, the next challenge was improving the visual design. The simplest way to do this was to provide the agent with a design reference. I added a design asset to the project folder and then prompted:
+
+`Improve the UI design by making it look similar to the design-inspiration file in the project folder.`
+
+While I used a .gif as a visual reference, a Power BI template (.pbit) is often even more effective because it provides both aesthetic guidance and report design metadata. This gives the agent a much richer understanding of the desired layout, formatting, and visual style.
+
+Think of it as handing a designer a finished mock-up rather than describing the design in words. The more concrete the reference material, the better the results. In this exercise, providing a visual inspiration file significantly improved the quality and consistency of the generated report design (refer to image below).
+<br><br>
+<img width="940" height="529" alt="image" src="https://github.com/user-attachments/assets/3e1c86de-5bf7-411f-a863-0086de777c9e" />
+<br><br>
+
+# Conclusion
+By storing Power BI projects as a collection of plain-text files, PBIP makes report definitions accessible to AI agents in a way that traditional .pbix could not. To get the best results, it helps to treat a PBIP project like source code. Commit a clean baseline before each agent session, save your changes in Power BI Desktop before prompting the agent, and work from version-controlled files whenever possible. These simple practices make it easy to review, revert, and experiment without risking hours of manual rework.
+
+One of the key lessons from this exercise is that context matters. The agent's first pass was useful for generating structure, but the quality improved significantly as additional context was provided. Adding the semantic model definition gave the agent a complete understanding of the data model and eliminated issues with broken field bindings. Adding a visual reference, such as a .pbit template or inspiration image, further improved the quality of the user interface and overall report design.
+
+The experience also highlighted an important consideration for thin reports: when the semantic model is managed as a separate asset, bringing the model definition into the local project folder provides the agent with the metadata it needs to work effectively. Without that context, the agent will struggle to create reliable, data-bound visuals.
+
+The pattern was clear throughout the exercise: every increase in context led to a better result. First came the report definition, then the semantic model, and finally the design reference. Each layer enabled the agent to make more informed decisions and produce a higher-quality outcome. As these authoring capabilities continue to evolve, the combination of PBIP, semantic model metadata, and design assets provides a strong foundation for faster, more collaborative, and more intelligent Power BI report development.
