@@ -195,3 +195,16 @@ One of the key lessons from this exercise is that context matters. The agent's f
 The experience also highlighted an important consideration for thin reports: when the semantic model is managed as a separate asset, bringing the model definition into the local project folder provides the agent with the metadata it needs to work effectively. Without that context, the agent will struggle to create reliable, data-bound visuals.
 
 The pattern was clear throughout the exercise: every increase in context led to a better result. First came the report definition, then the semantic model, and finally the design reference. Each layer enabled the agent to make more informed decisions and produce a higher-quality outcome. As these authoring capabilities continue to evolve, the combination of PBIP, semantic model metadata, and design assets provides a strong foundation for faster, more collaborative, and more intelligent Power BI report development.
+
+
+
+# Reference
+* [Power BI Desktop Bridge overview](https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-desktop-bridge-overview)
+* [Power BI Report Authoring skill overview](https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-report-authoring-skill-overview)
+* [Power BI Report Design skill overview](https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-report-design-skill-overview)
+* [Power BI Report Planner skill overview](https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-planner-fabric-skill-overview)
+* [Power BI MCP servers overview](https://learn.microsoft.com/en-us/power-bi/developer/mcp/mcp-servers-overview)
+* [Skills for Fabric marketplace (GitHub)](https://github.com/microsoft/skills-for-fabric)
+* [PowerBI Authoring plugin (GitHub)](https://github.com/microsoft/skills-for-fabric/tree/main/plugins/powerbi-authoring)
+* [Install GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
+* [Demo video](https://www.youtube.com/watch?v=pDRSXOK6fq0)
