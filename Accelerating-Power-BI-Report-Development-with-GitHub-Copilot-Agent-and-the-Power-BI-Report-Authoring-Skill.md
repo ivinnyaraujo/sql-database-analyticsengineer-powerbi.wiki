@@ -11,7 +11,7 @@ A great example of how to leverage the bridge is the [Report Authoring Skill](ht
 
 The Power BI Report Authoring skill points at something different. Because a PBIP project is just a folder of files rather than a sealed binary, a report stops being something only a human can build by hand, and it becomes something a developer can describe and hand to an agent to lay out, while staying focused themselves on the model, the data, and whether the report actually answers the business questions.
 
-This shift is why the semantic model matters so much here too. To let an agent work properly on a thin report, you clone the semantic model's repository locally and add it to the project folder alongside the report, so the agent can see the model's structure directly instead of guessing at it 
+This shift is why the semantic model matters so much here too. In my testing, adding the semantic model definition alongside the thin report significantly improved the results because it gave the agent visibility into the model structure. 
 (more on exactly how below).
 
 For BI developers, that's a powerful evolution. It doesn't replace the craft of report design, but it frees up time to focus on the insights and data model development.
@@ -38,7 +38,7 @@ This is also a different experience from the Copilot feature built directly into
 
 # PBIP and PBIR are the reason any of this works
 Save a report as a PBIP file instead of a `.pbix`, and Power BI Desktop breaks it apart into plain files: pages, visuals, filters, and formatting all become PBIR JSON files on disk.
-That's the whole trick. A `.pbix` is a sealed binary, so there's nothing for an agent to read or safely edit. A PBIP project is just a folder of text files, so an agent can open it, understand it, and change it the same way it would edit code. Without that format change, none of this natural-language design stuff would be possible.
+That's the whole trick. A `.pbix` is a sealed binary, so there's nothing for an agent to read or safely edit. A PBIP project is just a folder of text files, so an agent can open it, understand it, and change it the same way it would edit code.
 
 ## Before you let an agent touch your report
 Three things are worth knowing up front:
@@ -49,7 +49,7 @@ Three things are worth knowing up front:
 
 # Install GitHub Copilot CLI
 
-* Install GitHub Copilot CLI, which is the agent actually running the skill. This is a one-off setup. On Windows you can grab it from the Microsoft Store, or install it via powershell. Refer to https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+* Install GitHub Copilot CLI, which is the agent host used to run the skill. This is a one-off setup. On Windows you can grab it from the Microsoft Store, or install it via powershell. Refer to https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
 <br><br>
 
 ```sql
