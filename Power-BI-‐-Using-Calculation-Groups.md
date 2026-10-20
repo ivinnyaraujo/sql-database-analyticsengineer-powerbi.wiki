@@ -142,7 +142,8 @@ Good use cases include:
 
 5. Percentage and absolute values
 
-Calculation groups should not replace normal dimensions. Fields such as Product, Store, Customer and Region should remain dimensions that filter measures through model relationships.
+* Calculation groups should not replace normal dimensions. Fields such as Product, Store, Customer and Region should remain dimensions that filter measures through model relationships.
+* Calculation groups reduce redundant measures by applying reusable calculation items to existing explicit measures. They are primarily a maintainability feature, not an automatic performance optimisation.
 
 ## Source:
 * https://learn.microsoft.com/en-gb/training/modules/design-semantic-models-scale/4-calculation-patterns?source=learn
