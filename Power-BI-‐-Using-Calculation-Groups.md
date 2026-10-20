@@ -144,6 +144,7 @@ Good use cases include:
 
 * Calculation groups should not replace normal dimensions. Fields such as Product, Store, Customer and Region should remain dimensions that filter measures through model relationships.
 * Calculation groups reduce redundant measures by applying reusable calculation items to existing explicit measures. They are primarily a maintainability feature, not an automatic performance optimisation.
+* Use calculation groups when 3 or more measures require the same calculation pattern. Typical uses include time intelligence calculations such as YTD and MTD, currency conversions, and comparisons between actual and target values.
 
 ## Source:
 * https://learn.microsoft.com/en-gb/training/modules/design-semantic-models-scale/4-calculation-patterns?source=learn
