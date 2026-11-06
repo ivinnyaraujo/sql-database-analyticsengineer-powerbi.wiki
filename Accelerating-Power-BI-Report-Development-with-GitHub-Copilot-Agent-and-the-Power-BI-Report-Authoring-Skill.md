@@ -2,9 +2,9 @@ For years, building a Power BI report has meant dragging fields onto a canvas, n
 
 The [Power BI Desktop Bridge](https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-desktop-bridge-overview) enables external tools to communicate with a running instance of Power BI Desktop through the APIs it exposes. Using the bridge, agents and external tools can interact directly with Power BI Desktop to reload changes without restarting the app, take screenshots for validation, and more.
 
-<img width="878" height="655" alt="image" src="https://github.com/user-attachments/assets/75589431-bbe1-4a75-abad-e664da332b60" />
+<img width="972" height="769" alt="image" src="https://github.com/user-attachments/assets/8052c551-df66-448f-8904-7b8882416084" />
 
-_Power BI Bridge in Preview as of September 2026_
+_Power BI Bridge - November 2026_
 <br><br>
 
 A great example of how to leverage the bridge is the [Report Authoring Skill](https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-report-authoring-skill-overview), which uses the bridge to read report definitions, apply changes, and verify results in an iterative edit-and-verify workflow.
