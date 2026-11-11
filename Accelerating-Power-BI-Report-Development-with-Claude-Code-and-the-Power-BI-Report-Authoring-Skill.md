@@ -1,15 +1,15 @@
-## Overview
+My previous post, [Accelerating Power BI Report Development with GitHub Copilot Agent and the Power BI Report Authoring Skill](https://github.com/ivinnyaraujo/sql-database-analyticsengineer-powerbi/wiki/Accelerating-Power-BI-Report-Development-with-GitHub-Copilot-Agent-and-the-Power-BI-Report-Authoring-Skill), shows how to use GitHub Copilot for AI-assisted Power BI development.
 
-Microsoft's **Power BI Report Authoring Skill** allows AI coding agents such as **Claude Code** to work directly with Power BI Project (`.pbip`) and Power BI Report (`PBIR`) files.
+This article covers the equivalent setup using Claude Code, allowing developers who already have access to an eligible Claude licence to use the same Microsoft Power BI Report Authoring Skill with Claude as the AI coding agent.
 
-It can help accelerate:
+The skill enables Claude Code to work directly with Power BI Project (.pbip) and Power BI Report (PBIR) files and can accelerate:
 
-- Report planning and design
-- Creating and modifying report pages
-- Adding and formatting visuals
-- Working with existing semantic models and measures
-- Validating report definitions
-- Iterating on existing Power BI reports
+Report planning and design
+Creating and modifying report pages
+Adding and formatting visuals
+Working with semantic models and existing measures
+Validating report definitions
+Iterating on existing Power BI reports
 
 The setup is:
 
