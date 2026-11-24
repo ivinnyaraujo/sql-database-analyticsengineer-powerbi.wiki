@@ -337,7 +337,7 @@ claude --resume
 
 Claude Code will display previous sessions so you can select the appropriate conversation.
 
-<img width="1372" height="243" alt="image" src="https://github.com/user-attachments/assets/93b9baee-d28b-406c-bef7-e4673551767d" />
+<img width="888" height="154" alt="image" src="https://github.com/user-attachments/assets/1962489b-61ed-4e05-9434-0be3fec1c6fd" />
 
 ### Resume from Inside Claude Code
 
