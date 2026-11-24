@@ -305,6 +305,76 @@ At the end, summarise all files that were modified.
 ```
 
 ---
+## Resume Your Claude Code Session
+
+Building or refining a Power BI report may take multiple development sessions across several days. Rather than starting a new Claude Code conversation each time, you can resume an earlier session and continue with the existing context.
+
+This is particularly useful because Claude may already have analysed the semantic model, report structure, requirements, pages, visuals, and previous design decisions.
+
+Start by navigating back to the same Power BI project folder:
+
+```powershell
+cd "C:\PowerBI\MyProject"
+```
+
+### Continue the Most Recent Session
+
+To reopen the most recent Claude Code conversation from that project folder:
+
+```powershell
+claude --continue
+```
+
+This is the quickest option when you simply want to carry on from where you left off.
+
+### Choose a Previous Session
+
+If you have multiple previous sessions and want to choose which one to continue:
+
+```powershell
+claude --resume
+```
+
+Claude Code will display previous sessions so you can select the appropriate conversation.
+
+<img width="1372" height="243" alt="image" src="https://github.com/user-attachments/assets/93b9baee-d28b-406c-bef7-e4673551767d" />
+
+### Resume from Inside Claude Code
+
+If Claude Code is already running, you can also use:
+
+```text
+/resume
+```
+
+Then select the previous conversation you want to continue.
+
+### Example Multi-Day Workflow
+
+```text
+Day 1
+Analyse → Design → Approve
+        ↓
+Exit Claude Code
+        ↓
+Day 2
+claude --continue
+        ↓
+Build → Validate → Review
+        ↓
+Exit Claude Code
+        ↓
+Day 3
+claude --continue
+        ↓
+Refine → Validate → Review
+```
+
+Resuming the existing session helps preserve the development context and reduces the need to repeatedly explain the report structure, requirements, and previously agreed design decisions.
+
+> **Tip:** Start Claude Code from the same PBIP project directory used for the original development session. If you are unsure which conversation to resume, use `claude --resume` instead of `claude --continue` so you can select the appropriate session.
+
+---
 
 ## Recommended Workflow
 
